@@ -1,0 +1,233 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-olive: #28301C;
+  --color-forest: #323D25;
+  --color-gold: #9A7E3B;
+  --color-sage: #D2CF9A;
+}
+
+/* =====================================
+   GLOBAL FOUNDATION
+===================================== */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    width: 100%;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.025em;
+  }
+
+  p {
+    margin-top: 0;
+    margin-bottom: 0;
+    line-height: 1.75;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  input,
+  textarea,
+  select {
+    min-width: 0;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+/* =====================================
+   FOCUS STATES
+===================================== */
+
+@layer base {
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  button:focus-visible,
+  a:focus-visible {
+    outline-color: #9A7E3B;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: #D2CF9A;
+    color: #28301C;
+  }
+}
+
+/* =====================================
+   SHARED CARD STYLE
+===================================== */
+
+.common-card {
+  padding: 26px;
+  border-radius: 12px;
+}
+
+/* =====================================
+   SHARED CONTENT WIDTH
+===================================== */
+
+.content-width {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+/* =====================================
+   SCROLLBAR
+===================================== */
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #28301C;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #9A7E3B;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D2CF9A;
+}
+
+/* =====================================
+   RESPONSIVE ADJUSTMENTS
+===================================== */
+
+@media (max-width: 768px) {
+  .common-card {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .common-card {
+    padding: 17px;
+  }
+}
+
+/* =====================================
+   SIDEBAR ALIGNMENT
+===================================== */
+
+aside {
+  flex: 0 0 250px;
+  width: 250px;
+  min-height: 100vh;
+  padding: 30px 22px;
+}
+
+aside > div:first-child {
+  margin-bottom: 58px;
+}
+
+aside > p {
+  margin-bottom: 16px;
+  padding-left: 12px;
+  font-size: 11px;
+  letter-spacing: 0.13em;
+}
+
+aside > div:nth-of-type(2) {
+  gap: 8px;
+}
+
+aside a {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  padding: 12px 14px;
+  gap: 12px;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+
+aside a span {
+  width: 18px;
+  text-align: center;
+  font-size: 16px;
+}
+
+aside > div:last-child {
+  padding-top: 18px;
+}
+
+aside > div:last-child button {
+  min-height: 44px;
+  padding: 11px 14px;
+  font-size: 13px;
+  gap: 12px;
+  text-align: left;
+}
+
+/* Sidebar on smaller screens */
+@media (max-width: 768px) {
+  aside {
+    flex-basis: 205px;
+    width: 205px;
+    padding: 24px 15px;
+  }
+
+  aside > div:first-child {
+    margin-bottom: 40px;
+  }
+}
+
